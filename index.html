@@ -1,46 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Etch-A-Sketch</title>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Acme">
-        <link rel="stylesheet" href="style.css">
-        <link rel="icon" type="./img/art.png" href="./img/art.png">
-   
-    </head>
-    <body>
-        <h1>Etch-a-sketch</h1>
-        <p id="note">Note: Please click the restart button before changing sketchpad size ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧</p>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A small sketchpad: choose a grid size, pick a color and draw.">
+    <title>Etch-a-Sketch</title>
+    <link rel="icon" type="image/png" href="./img/art.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Acme&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Etch-a-Sketch</h1>
+    <p id="note">Press and drag to draw ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧</p>
 
-
-        <div class="outer">
-        <div class="features-container panel">
-        <div class="features">
-            <button class="size"><img src="./img/size.png" style="width: 40px; height: auto;"></button>
-            <button class="bucket"><img src="./img/bucket.png" style="width: 40px; height: auto;"></button>
-            <button class ="eraser"><img src="./img/erase.png" style="width: 40px; height: auto;"></button>
-            <button class="restart"><img src="./img/reset.png" style="width: 40px; height: auto;"></button>
-        </div>
-        <div class="sketchpad">
-           <div class="buttons">
-            <button class="red"><img src ="./img/red.png" style="width: 40px; height: auto;"></button>
-            <button class="blue"><img src ="./img/blue.png" style="width: 40px; height: auto;"></button>
-            <button class="yellow"><img src ="./img/yellow.png" style="width: 40px; height: auto;"></button>
-            <button class="random"><img src ="./img/random.png" style="width: 40px; height: auto;"></button>
-            </div>
-        </div>
+    <main>
+        <div class="tools" role="group" aria-label="Drawing tools">
+            <button type="button" data-tool="red" aria-pressed="false"><img src="./img/red.png" alt="">Red</button>
+            <button type="button" data-tool="blue" aria-pressed="true"><img src="./img/blue.png" alt="">Blue</button>
+            <button type="button" data-tool="yellow" aria-pressed="false"><img src="./img/yellow.png" alt="">Yellow</button>
+            <button type="button" data-tool="random" aria-pressed="false"><img src="./img/random.png" alt="">Random</button>
+            <button type="button" data-tool="eraser" aria-pressed="false"><img src="./img/erase.png" alt="">Eraser</button>
+            <button type="button" data-tool="bucket" aria-pressed="false"><img src="./img/bucket.png" alt="">Fill</button>
         </div>
 
-        <div class="container panel">
+        <canvas id="pad" width="1100" height="1100" aria-label="Sketchpad"></canvas>
 
-     
+        <div class="settings">
+            <label for="size">Grid: <output id="size-label" for="size">16 × 16</output>
+                <input type="range" id="size" min="4" max="100" value="16">
+            </label>
+            <button type="button" id="clear"><img src="./img/reset.png" alt="">Clear</button>
         </div>
-        </div>
+    </main>
 
-        
-        <h5>Made by Darla Nova</h5>        
-
-        <script src="js.js"></script>
-    </body>
+    <footer>Made by <a href="https://github.com/novadar-star">Darla Nova</a></footer>
+    <script src="js.js"></script>
+</body>
 </html>

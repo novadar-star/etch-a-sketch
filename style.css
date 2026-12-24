@@ -1,109 +1,113 @@
-*{
+* {
+    box-sizing: border-box;
+}
+
+body {
     margin: 0;
-    padding: 0;
-    color: #f7dd47;
-
-}
-
-body{
-    font-family: "Acme", sans-serif;
-    -webkit-text-stroke: .1px black; 
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin: 0;
-    background-color: #e6b2e6;
-    overflow: hidden;
-
-
-}
-
-h1 {
-    margin-top: 10px;
-    font-size: 45px;
-    margin-bottom: 0;
-}
-
-.container div  {
-    height: auto;
-    flex: 1 0 auto;
-    display: flex;
-    flex-direction: column;
-    
-}
-.container>div>*{
-    flex:1; /*makes even boxes*/
-    
-}
-
-.container{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    width: 550px;
-    height: auto;
-
-}
-
-.sketchpad{
-    margin-bottom: -10px;
-    
-}
-
-
-.features-container {
-    display: grid;
-    grid-template-columns: 1fr;
-    margin: 40px 20px;
-    padding: 5px 8px;
-    background-color: antiquewhite;
-    border: 1px solid black;
-    width: auto; 
-    height: auto;   
-    border-radius: 10px;
-    overflow: hidden;
-
-}
-.panel {
-    margin: 0 10px;
-}
-.size, .bucket,.eraser,.restart, .red, .blue, .yellow, .random{
-    padding:5px 10px;
-    display: flex;
-    justify-content:space-evenly;
-  /*  margin: 10px; */
-    width:auto;
-    margin-bottom: 10px;
-    border: 1px solid black;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-button:hover{
-    background-color: rgb(200, 199, 199);
-}
-
-/*
-figure out how to make the button adjust automatically base on size 
-of btn container
-ADD SHADOW TO COXNTAINER
-*/
-.outer {
-    display: flex;
-    justify-content: center;
-    padding: 10px;
-}
-
-.features-container {
-    flex:1;
-}
-
-h5 {
-    margin: 1px;
+    padding: 1rem;
+    background: #e6b2e6;
+    color: #2c152c;
+    font-family: "Acme", system-ui, sans-serif;
     text-align: center;
 }
 
-#note, h5 {
-    color: black;
+h1 {
+    margin: 0;
+    color: #f7dd47;
+    font-size: clamp(2.25rem, 10vw, 3.5rem);
+    font-weight: 400;
+    -webkit-text-stroke: 1.5px #2c152c;
+}
+
+#note {
+    margin: 0.25rem 0 1rem;
+}
+
+main {
+    /* Keeps the whole pad on screen, on tall and short windows. */
+    width: min(100%, 34rem, max(18rem, calc(100vh - 21rem)));
+    margin: 0 auto;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.4rem;
+}
+
+button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    min-width: 0;
+    padding: 0.5rem 0.2rem;
+    border: 2px solid #2c152c;
+    border-radius: 0.6rem;
+    background: antiquewhite;
+    color: inherit;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+button img {
+    width: 1.9rem;
+    height: 1.9rem;
+}
+
+button:hover {
+    background: #fff;
+}
+
+button[aria-pressed="true"] {
+    background: #f7dd47;
+}
+
+#pad {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    margin: 0.75rem 0;
+    border: 2px solid #2c152c;
+    border-radius: 0.6rem;
+    background: #fff;
+    cursor: crosshair;
+    touch-action: none; /* lets a finger draw instead of scrolling */
+}
+
+.settings {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.settings label {
+    flex: 1;
+    text-align: left;
+}
+
+input[type="range"] {
+    display: block;
+    width: 100%;
+    margin: 0.4rem 0 0;
+    accent-color: #2c152c;
+}
+
+#clear {
+    flex-direction: row;
+    padding-inline: 0.9rem;
+}
+
+footer {
+    margin-top: 1rem;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid #2c152c;
+    outline-offset: 2px;
 }
